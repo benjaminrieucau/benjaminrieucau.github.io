@@ -1,0 +1,235 @@
+/* ============================================
+   Portfolio Benjamin Rieucau — Maquette "Peach Glow"
+   ============================================ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Montserrat', 'Segoe UI', system-ui, sans-serif;
+  background: #fff8f3;
+  color: #3d2c22;
+}
+
+/* ===== Navigation ===== */
+.nav {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 6%;
+  background: #fff8f3ee;
+  backdrop-filter: blur(6px);
+  z-index: 10;
+  border-bottom: 1px solid #f5dfd0;
+}
+.logo {
+  font-weight: 800;
+  font-size: 18px;
+  color: #f77f4f;
+}
+.logo span { color: #3d2c22; }
+.nav ul {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+.nav a {
+  text-decoration: none;
+  color: #3d2c22;
+  font-size: 14px;
+  font-weight: 500;
+}
+.nav a:hover { color: #f77f4f; }
+.burger {
+  display: none;
+  font-size: 22px;
+  background: none;
+  border: none;
+  color: #3d2c22;
+  cursor: pointer;
+}
+
+/* ===== Hero ===== */
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 40px;
+  align-items: center;
+  padding: 80px 6%;
+}
+.hero h1 {
+  font-size: clamp(32px, 5vw, 54px);
+  line-height: 1.15;
+  font-weight: 800;
+}
+.hero h1 em { color: #f77f4f; font-style: normal; }
+.hero p {
+  margin-top: 18px;
+  color: #7a6555;
+  line-height: 1.7;
+  max-width: 46ch;
+}
+.cta {
+  display: inline-block;
+  margin-top: 26px;
+  padding: 13px 28px;
+  border-radius: 999px;
+  background: #f77f4f;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 8px 24px #f77f4f55;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px #f77f4f77;
+}
+.avatar {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1;
+  border-radius: 38% 62% 55% 45% / 45% 40% 60% 55%;
+  background: linear-gradient(135deg, #ffd9c2, #f77f4f);
+  margin: 0 auto;
+  overflow: hidden;
+  box-shadow: 0 12px 30px #f77f4f33;
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ===== Sections ===== */
+.sec { padding: 70px 6%; }
+.tag {
+  color: #f77f4f;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.sec h2 {
+  font-size: 30px;
+  margin: 8px 0 30px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+.card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 24px;
+  border: 1px solid #f5dfd0;
+  box-shadow: 0 6px 18px #f5dfd066;
+  transition: transform 0.2s ease;
+}
+.card:hover { transform: translateY(-4px); }
+.card h3 { font-size: 17px; margin-bottom: 6px; }
+.card .date {
+  font-size: 12px;
+  color: #f77f4f;
+  font-weight: 700;
+}
+.card p {
+  font-size: 13.5px;
+  color: #7a6555;
+  line-height: 1.6;
+  margin-top: 8px;
+}
+
+/* ===== Compétences ===== */
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.chip {
+  background: #fff;
+  border: 1px solid #f5dfd0;
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 220px;
+}
+.bar {
+  height: 6px;
+  background: #f5dfd0;
+  border-radius: 99px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: #f77f4f;
+  border-radius: 99px;
+}
+
+/* ===== Footer ===== */
+footer {
+  background: #3d2c22;
+  color: #f5dfd0;
+  padding: 56px 6%;
+  text-align: center;
+}
+footer h3 {
+  color: #fff;
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+.hobbies {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+.hobbies span {
+  background: #ffffff14;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+footer a {
+  color: #f77f4f;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 15px;
+}
+footer a:hover { text-decoration: underline; }
+.copy {
+  margin-top: 26px;
+  font-size: 12px;
+  color: #ffffff77;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 56px;
+  }
+  .nav ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: #fff;
+    padding: 18px 6%;
+    gap: 16px;
+    border-bottom: 1px solid #eee;
+  }
+  .nav ul.open { display: flex; }
+  .burger { display: block; }
+}
