@@ -328,6 +328,47 @@ body {
 .log-line.agent { color: #56d364; }
 .log-line.error { color: #f85149; }
 
+/* ===== Optimisations Mobiles pour le Laboratoire ===== */
+@media (max-width: 767px) {
+  .lab-grid {
+    gap: 20px; /* Réduit l'espace entre le panneau et le terminal */
+  }
+
+  .lab-controls {
+    padding: 16px; /* Réduit le padding interne de la carte sur mobile */
+  }
+
+  .command-list {
+    display: grid;
+    grid-template-columns: 1fr; /* Garde une colonne mais mieux proportionnée */
+    gap: 8px;
+  }
+
+  .command-btn {
+    padding: 10px; /* Rapproche le texte pour éviter les boutons géants */
+  }
+
+  .command-btn .trigger {
+    font-size: 13px; /* Légère réduction de police */
+  }
+
+  .command-btn .desc {
+    font-size: 11px;
+  }
+
+  .input-box textarea {
+    height: 75px; /* Diminue la hauteur de la zone de saisie pour économiser l'écran */
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .terminal-body {
+    height: 260px; /* Réduit la hauteur du terminal pour éviter de trop scroller */
+    padding: 15px;
+    font-size: 12.5px; /* Écrit un peu plus petit dans la console sur mobile */
+  }
+}
+
 
 /* ===== Footer ===== */
 footer {
