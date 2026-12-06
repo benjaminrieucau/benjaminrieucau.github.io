@@ -94,3 +94,8 @@ runAgentBtn.addEventListener('click', async () => { //
   runAgentBtn.innerText = 'Déclencher le Workflow'; //
   promptInput.value = ''; //
 });
+
+// Écouteur pour vider le contenu du terminal
+document.getElementById('clear-terminal-btn').addEventListener('click', () => {
+  terminalScreen.innerHTML = '<div class="log-line system">[SYSTEM] Console réinitialisée. Prêt.</div>';
+});
