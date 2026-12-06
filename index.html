@@ -75,6 +75,57 @@
     </div>
   </section>
 
+  <!-- ===== SECTION 04 : LABORATOIRE IA ===== -->
+<section class="sec" id="laboratory">
+  <p class="tag">04 — Laboratoire</p>
+  <h2>Laboratoire d'IAs Agentiques</h2>
+  <p style="color: #7a6555; line-height: 1.7; margin-bottom: 30px;">
+    Testez en direct mes configurations d'agents autonomes via l'API de Mistral AI.
+  </p>
+  
+  <div class="lab-grid">
+    <!-- Panneau de configuration (Style carte du portfolio) -->
+    <div class="card lab-controls">
+      <h3 style="margin-bottom: 15px;">Commandes disponibles</h3>
+      <div class="command-list">
+        <button class="command-btn active" data-skill="web-integrator">
+          <span class="trigger">/web-integrator</span>
+          <span class="desc">Génération d'UI Vanilla HTML/CSS</span>
+        </button>
+        <button class="command-btn" data-skill="ui-ux-to-code">
+          <span class="trigger">/ui-ux-to-code</span>
+          <span class="desc">Audit d'interface & architecture front</span>
+        </button>
+      </div>
+      
+      <div class="input-box">
+        <label for="user-prompt" style="font-size: 13px; font-weight: 600; color: #3d2c22; display: block; margin-bottom: 6px;">
+          Votre instruction pour l'agent :
+        </label>
+        <textarea id="user-prompt" placeholder="Ex: Crée un bouton moderne avec un effet de survol..."></textarea>
+      </div>
+      
+      <button id="run-agent-btn">Déclencher le Workflow</button>
+    </div>
+
+    <!-- Fenêtre de Terminal interactive (Style sombre d'ingénierie) -->
+    <div class="terminal-container">
+      <div class="terminal-header">
+        <div class="terminal-dots">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <div class="terminal-tab">rieucau-agent-stream.sh</div>
+      </div>
+      <div class="terminal-body" id="terminal-screen">
+        <div class="log-line system">[SYSTEM] Console initialisée. Sélectionnez un skill, entrez un prompt et lancez l'agent.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
   <footer id="contact">
     <h3>En dehors du code</h3>
     <div class="hobbies">

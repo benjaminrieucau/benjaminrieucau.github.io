@@ -179,6 +179,156 @@ body {
   border-radius: 99px;
 }
 
+/* ===== Style Additionnel : Laboratoire IA ===== */
+.lab-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .lab-grid {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+}
+
+.lab-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.command-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.command-btn {
+  background: #fff;
+  border: 1px solid #f5dfd0;
+  border-radius: 10px;
+  padding: 12px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.command-btn:hover, .command-btn.active {
+  border-color: #f77f4f;
+  background: #fff8f3;
+}
+
+.command-btn .trigger {
+  display: block;
+  font-weight: 700;
+  color: #f77f4f;
+  font-size: 14px;
+}
+
+.command-btn .desc {
+  font-size: 12px;
+  color: #7a6555;
+}
+
+.input-box textarea {
+  width: 100%;
+  height: 90px;
+  background: #fff;
+  border: 1px solid #f5dfd0;
+  border-radius: 10px;
+  padding: 12px;
+  color: #3d2c22;
+  font-family: inherit;
+  font-size: 13.5px;
+  resize: none;
+}
+
+.input-box textarea:focus {
+  outline: none;
+  border-color: #f77f4f;
+}
+
+#run-agent-btn {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  border-radius: 999px;
+  background: #3d2c22;
+  color: #fff;
+  border: none;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+#run-agent-btn:hover {
+  background: #f77f4f;
+}
+
+/* Design du Terminal Sombre */
+.terminal-container {
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+}
+
+.terminal-header {
+  background: #161b22;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #30363d;
+}
+
+.terminal-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+.dot.red { background: #f85149; }
+.dot.yellow { background: #f0883e; }
+.dot.green { background: #56d364; }
+
+.terminal-tab {
+  margin-left: 20px;
+  font-family: monospace;
+  font-size: 12px;
+  color: #8b949e;
+}
+
+.terminal-body {
+  padding: 20px;
+  height: 340px;
+  overflow-y: auto;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13.5px;
+  line-height: 1.6;
+  background: #010409;
+}
+
+.log-line {
+  margin-bottom: 8px;
+  word-break: break-word;
+}
+.log-line.system { color: #8b949e; }
+.log-line.thought { color: #bc8cff; font-style: italic; }
+.log-line.agent { color: #56d364; }
+.log-line.error { color: #f85149; }
+
+
 /* ===== Footer ===== */
 footer {
   background: #3d2c22;
