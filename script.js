@@ -18,69 +18,79 @@ menu.querySelectorAll('a').forEach((link) => {
 });
 
 // ===== LOGIQUE DU LABORATOIRE IA (SIMULATION API MISTRAL AI) =====
-const commandBtns = document.querySelectorAll('.command-btn');
-const runAgentBtn = document.getElementById('run-agent-btn');
-const terminalScreen = document.getElementById('terminal-screen');
-const promptInput = document.getElementById('user-prompt');
+const commandBtns = document.querySelectorAll('.command-btn'); //
+const runAgentBtn = document.getElementById('run-agent-btn'); //
+const terminalScreen = document.getElementById('terminal-screen'); //
+const promptInput = document.getElementById('user-prompt'); //
 
-let currentSkill = 'web-integrator';
+let currentSkill = 'web-integrator'; //
 
 // Changement de bouton actif (sélection de skill)
-commandBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    commandBtns.forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    currentSkill = btn.getAttribute('data-skill');
-  });
-});
+commandBtns.forEach(btn => { //
+  btn.addEventListener('click', () => { //
+    commandBtns.forEach(b => b.classList.remove('active')); //
+    btn.classList.add('active'); //
+    currentSkill = btn.getAttribute('data-skill'); //
+  }); //
+}); //
 
-// Écriture d'une ligne dans le terminal
-function appendTerminalLog(type, text) {
-  const line = document.createElement('div');
-  line.className = `log-line ${type}`;
-  line.innerText = text;
-  terminalScreen.appendChild(line);
-  terminalScreen.scrollTop = terminalScreen.scrollHeight; // Scroll automatique
-}
+// Écriture d'une ligne dans le terminal avec un effet de frappe (Streaming)
+function appendTerminalLog(type, text) { //
+  return new Promise((resolve) => { //
+    const line = document.createElement('div'); //
+    line.className = `log-line ${type}`; //
+    terminalScreen.appendChild(line); //
+    
+    let index = 0; //
+    const speed = type === 'agent' ? 25 : 15; //
 
-// Déclenchement asynchrone simulé du flux API
-runAgentBtn.addEventListener('click', async () => {
-  const promptValue = promptInput.value.trim();
+    function typeWriter() { //
+      if (index < text.length) { //
+        line.innerText += text.charAt(index); //
+        index++; //
+        terminalScreen.scrollTop = terminalScreen.scrollHeight; //
+        setTimeout(typeWriter, speed); //
+      } else { //
+        resolve(); //
+      } //
+    } //
+    typeWriter(); //
+  }); //
+} //
+
+// Déclenchement asynchrone du flux API avec gestion du streaming en cascade
+runAgentBtn.addEventListener('click', async () => { //
+  const promptValue = promptInput.value.trim(); //
   
-  if (!promptValue) {
-    appendTerminalLog('error', '[ERREUR] Veuillez renseigner une instruction pour guider l\'agent.');
-    return;
-  }
+  if (!promptValue) { //
+    await appendTerminalLog('error', '[ERREUR] Veuillez renseigner une instruction pour guider l\'agent.'); //
+    return; //
+  } //
 
-  // Verrouillage du bouton pendant la simulation d'appel réseau
-  runAgentBtn.disabled = true;
-  runAgentBtn.style.background = '#7a6555';
-  runAgentBtn.innerText = 'Appel API Mistral...';
+  runAgentBtn.disabled = true; //
+  runAgentBtn.style.background = '#7a6555'; //
+  runAgentBtn.innerText = 'Appel API Mistral...'; //
 
-  appendTerminalLog('system', `\n[POST] https://mistral.ai (Skill: /${currentSkill})`);
+  await appendTerminalLog('system', `\n[POST] https://mistral.ai (Skill: /${currentSkill})`); //
+  await new Promise(resolve => setTimeout(resolve, 600)); //
+
+  await appendTerminalLog('thought', `[Orchestrator] Connexion sécurisée établie. Chargement des règles système.`); //
+  await appendTerminalLog('thought', `[Orchestrator] Application de la charte du portfolio (Font: Montserrat).`); //
+  await new Promise(resolve => setTimeout(resolve, 400)); //
+
+  await appendTerminalLog('agent', `[Agent-UX] Diagnostic de l'instruction utilisateur : "${promptValue}"`); //
+  await new Promise(resolve => setTimeout(resolve, 400)); //
+
+  if (currentSkill === 'web-integrator') { //
+    await appendTerminalLog('agent', `[Agent-Dev] Succès. Code Vanilla généré : structure sémantique stable et responsive.`); //
+  } else { //
+    await appendTerminalLog('agent', `[Agent-Dev] Succès. Audit structurel d'UI effectué. Aucun conflit détecté.`); //
+  } //
+
+  await appendTerminalLog('system', `[STATUS] 200 OK — Flux d'agent complété.`); //
   
-  // Étape 1 : Latence réseau / Handshake
-  await new Promise(resolve => setTimeout(resolve, 800));
-  appendTerminalLog('thought', `[Orchestrator] Connexion sécurisée établie. Chargement des règles système.`);
-  appendTerminalLog('thought', `[Orchestrator] Application de la charte du portfolio (Font: Montserrat).`);
-
-  // Étape 2 : Traitement cognitif de l'agent
-  await new Promise(resolve => setTimeout(resolve, 1400));
-  appendTerminalLog('agent', `[Agent-UX] Diagnostic de l'instruction utilisateur : "${promptValue}"`);
-  
-  // Étape 3 : Stream de la réponse
-  await new Promise(resolve => setTimeout(resolve, 1000));
-  if (currentSkill === 'web-integrator') {
-    appendTerminalLog('agent', `[Agent-Dev] Succès. Code Vanilla généré : structure sémantique stable et responsive.`);
-  } else {
-    appendTerminalLog('agent', `[Agent-Dev] Succès. Audit structurel d'UI effectué. Aucun conflit détecté.`);
-  }
-
-  appendTerminalLog('system', `[STATUS] 200 OK — Flux d'agent complété.`);
-  
-  // Libération des contrôles
-  runAgentBtn.disabled = false;
-  runAgentBtn.style.background = '#3d2c22';
-  runAgentBtn.innerText = 'Déclencher le Workflow';
-  promptInput.value = ''; // Reset input
+  runAgentBtn.disabled = false; //
+  runAgentBtn.style.background = '#3d2c22'; //
+  runAgentBtn.innerText = 'Déclencher le Workflow'; //
+  promptInput.value = ''; //
 });
