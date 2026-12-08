@@ -66,67 +66,114 @@
       <div class="chip">JavaScript / TypeScript <div class="bar"><i style="width:80%"></i></div></div>
       <div class="chip">jQuery &amp; Angular <div class="bar"><i style="width:75%"></i></div></div>
       <div class="chip">React / Next.js <div class="bar"><i style="width:75%"></i></div></div>
-      <div class="chip">Java (JEE, Spring) <div class="bar"><i style="width:10%"></i></div></div>
+      <div class="chip">Java (JEE, Spring) <div class="bar"><i style="width:30%"></i></div></div>
+      <div class="chip">Python <div class="bar"><i style="width:10%"></i></div></div>
       <div class="chip">PHP (Symfony) <div class="bar"><i style="width:70%"></i></div></div>
       <div class="chip">Kotlin <div class="bar"><i style="width:10%"></i></div></div>
       <div class="chip">SQL / NoSQL <div class="bar"><i style="width:70%"></i></div></div>
       <div class="chip">Docker <div class="bar"><i style="width:10%"></i></div></div>
       <div class="chip">Figma · Adobe XD · Suite Adobe <div class="bar"><i style="width:80%"></i></div></div>
+      <div class="chip">JetBrains <div class="bar"><i style="width:80%"></i></div></div>
+      <div class="chip">VS Code <div class="bar"><i style="width:80%"></i></div></div>
       <div class="chip">Git · GitHub · GitLab <div class="bar"><i style="width:75%"></i></div></div>
+      <div class="chip">Claude AI<div class="bar"><i style="width:40%"></i></div></div>
+      <div class="chip">Mistral AI <div class="bar"><i style="width:40%"></i></div></div>
+      <div class="chip">LLM <div class="bar"><i style="width:50%"></i></div></div>
+      <div class="chip">AI Agentique<div class="bar"><i style="width:40%"></i></div></div>
     </div>
   </section>
 
   <!-- ===== SECTION 04 : LABORATOIRE IA ===== -->
-<section class="sec" id="laboratory">
-  <p class="tag">04 — Laboratoire</p>
-  <h2>Laboratoire d'IAs Agentiques</h2>
-  <p style="color: #7a6555; line-height: 1.7; margin-bottom: 30px;">
-    Testez en direct mes configurations d'agents autonomes via l'API de Mistral AI.
-  </p>
-  
-  <div class="lab-grid">
-    <!-- Panneau de configuration (Style carte du portfolio) -->
-    <div class="command-list">
-  <button class="command-btn active" data-skill="web-integrator">
-    <span class="trigger">/web-integrator</span>
-    <span class="desc">Génération d'UI Vanilla HTML/CSS</span>
-  </button>
-  <button class="command-btn" data-skill="ui-ux-to-code">
-    <span class="trigger">/ui-ux-to-code</span>
-    <span class="desc">Audit d'interface & architecture front</span>
-  </button>
-</div>
+  <section class="sec" id="laboratory">
+    <p class="tag">04 — Laboratoire</p>
+    <h2>Laboratoire d'IAs Agentiques</h2>
+    <p class="lab-intro">
+      Démonstration locale (sans clé API payante) : choisissez un skill (une compétence spécialisée de l'agent), cliquez sur un exemple ou écrivez votre demande pour observer comment un agent décompose une tâche, appelle des outils de vérification, corrige un défaut d'interface ou relit un extrait de code. Tout fonctionne directement dans votre navigateur, sans compte ni installation : sélectionnez simplement une mission prête à l'emploi ci-dessous et suivez pas à pas ce que l'agent fait à l'écran.
+    </p>
 
-      
-      <div class="input-box">
-        <label for="user-prompt" style="font-size: 13px; font-weight: 600; color: #3d2c22; display: block; margin-bottom: 6px;">
-          Votre instruction pour l'agent :
-        </label>
-        <textarea id="user-prompt" placeholder="Ex: Crée un bouton moderne avec un effet de survol..."></textarea>
-      </div>
-      
-      <button id="run-agent-btn">Déclencher le Workflow</button>
-    </div>
-
-    <!-- Fenêtre de Terminal interactive (Style sombre d'ingénierie) -->
-    <div class="terminal-container">
-      <div class="terminal-header">
-        <div class="terminal-dots">
-          <span class="dot red"></span>
-          <span class="dot yellow"></span>
-          <span class="dot green"></span>
+    <div class="lab-grid">
+      <!-- Colonne gauche : contrôles -->
+      <div class="lab-controls">
+        <div class="command-list">
+          <button type="button" class="command-btn active" data-skill="web-integrator">
+            <span class="trigger">/web-integrator</span>
+            <span class="desc">Génération d'UI Vanilla HTML/CSS + vérification de contraste &amp; structure</span>
+          </button>
+          <button type="button" class="command-btn" data-skill="ui-ux-to-code">
+            <span class="trigger">/ui-ux-to-code</span>
+            <span class="desc">Audit d'interface &amp; recommandations front structurées</span>
+          </button>
+          <button type="button" class="command-btn" data-skill="code-reviewer">
+            <span class="trigger">/code-reviewer</span>
+            <span class="desc">Revue de code JS / HTML / CSS : lisibilité, sécurité &amp; bonnes pratiques</span>
+          </button>
         </div>
-        <div class="terminal-tab">rieucau-agent-stream.sh</div>
-        <!-- Nouveau Bouton de Nettoyage -->
-        <button id="clear-terminal-btn" title="Vider la console">Clear Console</button>
+
+        <div class="preset-list" aria-label="Exemples rapides">
+          <button type="button" class="preset-chip" data-skill="web-integrator" data-prompt="Crée un bouton moderne avec un effet de survol accessible">Exemple : bouton</button>
+          <button type="button" class="preset-chip" data-skill="web-integrator" data-prompt="Crée une carte de présentation avec titre, texte et bouton d'action">Exemple : carte</button>
+          <button type="button" class="preset-chip" data-skill="ui-ux-to-code" data-prompt="Audite une page d'accueil avec un bouton gris clair et un menu mobile">Exemple : audit UI</button>
+          <button type="button" class="preset-chip" data-skill="code-reviewer" data-prompt="var total = 0; if (prix == 10) { console.log(prix); box.innerHTML = total; }">Exemple : revue code</button>
+        </div>
+
+        <div class="input-box">
+          <label for="user-prompt" class="prompt-label">
+            Votre instruction ou extrait de code pour l'agent :
+          </label>
+          <textarea id="user-prompt" placeholder="Ex: Crée un bouton moderne avec un effet de survol... ou collez un bout de code JS/HTML"></textarea>
+        </div>
+
+        <div class="lab-actions">
+          <button type="button" id="run-agent-btn">Déclencher le Workflow</button>
+          <button type="button" id="stop-agent-btn" disabled>Stop</button>
+        </div>
       </div>
-      <div class="terminal-body" id="terminal-screen">
-        <div class="log-line system">[SYSTEM] Console initialisée. Sélectionnez un skill, entrez un prompt et lancez l'agent.</div>
+
+      <!-- Colonne droite : terminal + explications pas à pas en dessous + aperçu -->
+      <div class="lab-terminal-col">
+        <div class="terminal-container">
+          <div class="terminal-header">
+            <div class="terminal-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <div class="terminal-tab">rieucau-agent-stream.sh</div>
+            <button type="button" id="clear-terminal-btn" title="Vider la console">Clear Console</button>
+          </div>
+          <div class="terminal-body" id="terminal-screen">
+            <div class="log-line system">[SYSTEM] Console initialisée en mode démonstration locale (sans clé API). Sélectionnez un skill, entrez un prompt ou un code et lancez l'agent.</div>
+          </div>
+        </div>
+
+        <!-- Explications pas à pas placées sous le terminal pour les novices -->
+        <div class="terminal-guide" id="terminal-guide">
+          <h3>Comment lire ce terminal pas à pas</h3>
+          <p class="guide-intro">
+            Plutôt que d'afficher une seule réponse d'un coup, le terminal montre la méthode de travail d'un <strong>agent</strong> : il prépare un plan, utilise des outils de contrôle, vérifie la qualité et corrige si besoin.
+          </p>
+          <ol class="guide-steps">
+            <li><strong>[PLAN] — Découper le travail :</strong> l'agent liste les étapes nécessaires avant d'agir, comme une recette avant de cuisiner.</li>
+            <li><strong>[SKILL] — Choisir la spécialité :</strong> il active les règles correspondant à la demande (<code>/web-integrator</code> pour créer du HTML/CSS, <code>/ui-ux-to-code</code> pour auditer une interface, <code>/code-reviewer</code> pour relire du code et repérer des points à améliorer).</li>
+            <li><strong>[OUTIL] — Appeler un outil de contrôle :</strong> au lieu de deviner, le script lit les couleurs/polices du site (<em>design tokens</em>), calcule le contraste ou analyse la syntaxe et les motifs du code collé.</li>
+            <li><strong>[VERIF] &amp; [CORRECTION] — Tester et réparer :</strong> si un contraste est trop faible ou si le code contient des pièges (comme <code>var</code>, <code>==</code> ou <code>innerHTML</code>), l'agent le signale et propose une correction.</li>
+            <li><strong>[RESULTAT] — Livrer la sortie :</strong> affiche le résultat final et le résumé de l'exécution. Ici, tout tourne dans votre navigateur sans envoyer de clé API secrète.</li>
+          </ol>
+        </div>
+
+        <!-- Résultat structuré généré sous les explications -->
+        <div class="output-preview" id="agent-output-box">
+          <div class="output-preview-header">
+            <span id="output-preview-title">Résultat généré</span>
+            <span id="output-preview-status">En attente</span>
+          </div>
+          <div id="agent-output-body" class="output-preview-body">
+            Lancez un workflow pour voir le code HTML/CSS, le rapport d'audit ou la revue de code.
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-</section>
-
+  </section>
 
   <footer id="contact">
     <h3>En dehors du code</h3>

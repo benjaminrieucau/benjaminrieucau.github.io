@@ -180,6 +180,13 @@ body {
 }
 
 /* ===== Style Additionnel : Laboratoire IA ===== */
+.lab-intro {
+  color: #7a6555;
+  line-height: 1.7;
+  margin-bottom: 30px;
+  max-width: 78ch;
+}
+
 .lab-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -193,10 +200,11 @@ body {
   }
 }
 
-.lab-controls {
+.lab-controls,
+.lab-terminal-col {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
 }
 
 .command-list {
@@ -216,7 +224,8 @@ body {
   transition: all 0.2s ease;
 }
 
-.command-btn:hover, .command-btn.active {
+.command-btn:hover,
+.command-btn.active {
   border-color: #f77f4f;
   background: #fff8f3;
 }
@@ -229,8 +238,42 @@ body {
 }
 
 .command-btn .desc {
+  display: block;
+  margin-top: 3px;
   font-size: 12px;
   color: #7a6555;
+}
+
+.preset-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.preset-chip {
+  background: #fff;
+  border: 1px solid #f5dfd0;
+  color: #3d2c22;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.preset-chip:hover {
+  border-color: #f77f4f;
+  color: #d95f2b;
+}
+
+.prompt-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #3d2c22;
+  display: block;
+  margin-bottom: 6px;
 }
 
 .input-box textarea {
@@ -243,12 +286,18 @@ body {
   color: #3d2c22;
   font-family: inherit;
   font-size: 13.5px;
-  resize: none;
+  resize: vertical;
 }
 
 .input-box textarea:focus {
   outline: none;
   border-color: #f77f4f;
+}
+
+.lab-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
 }
 
 #run-agent-btn {
@@ -261,13 +310,42 @@ body {
   border: none;
   font-weight: 700;
   font-size: 14px;
+  font-family: inherit;
   cursor: pointer;
   transition: background 0.2s ease;
-  margin-bottom: 24px; /* <--- AJOUT : Crée l'espace nécessaire sous le bouton sur mobile */
 }
 
-#run-agent-btn:hover {
+#run-agent-btn:hover:not(:disabled) {
   background: #f77f4f;
+}
+
+#stop-agent-btn {
+  padding: 13px 18px;
+  border-radius: 999px;
+  background: #fff;
+  color: #3d2c22;
+  border: 1px solid #f5dfd0;
+  font-weight: 700;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+#stop-agent-btn:hover:not(:disabled) {
+  border-color: #f85149;
+  color: #f85149;
+}
+
+#stop-agent-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.terminal-container {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #30363d;
+  background: #010409;
 }
 
 .terminal-header {
@@ -275,11 +353,10 @@ body {
   padding: 12px 18px;
   display: flex;
   align-items: center;
-  justify-content: space-between; /* <--- AJOUT : Espace les éléments aux deux extrémités */
+  justify-content: space-between;
   border-bottom: 1px solid #30363d;
 }
 
-/* Style du bouton Clear Console */
 #clear-terminal-btn {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid #30363d;
@@ -297,7 +374,6 @@ body {
   color: #f85149;
   border-color: #f85149;
 }
-
 
 .terminal-dots {
   display: flex;
@@ -322,7 +398,7 @@ body {
 
 .terminal-body {
   padding: 20px;
-  height: 340px;
+  height: 280px;
   overflow-y: auto;
   font-family: 'Courier New', Courier, monospace;
   font-size: 13.5px;
@@ -336,31 +412,138 @@ body {
 }
 .log-line.system { color: #8b949e; }
 .log-line.thought { color: #bc8cff; font-style: italic; }
+.log-line.tool { color: #79c0ff; }
 .log-line.agent { color: #56d364; }
+.log-line.check { color: #e3b341; }
 .log-line.error { color: #f85149; }
+
+/* Explications pas à pas sous le terminal */
+.terminal-guide {
+  background: #fff;
+  border: 1px solid #f5dfd0;
+  border-left: 4px solid #f77f4f;
+  border-radius: 16px;
+  padding: 20px 22px;
+}
+
+.terminal-guide h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+  color: #3d2c22;
+}
+
+.guide-intro {
+  font-size: 13px;
+  color: #7a6555;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.guide-steps {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: #3d2c22;
+  line-height: 1.55;
+}
+
+.guide-steps code {
+  background: #fff8f3;
+  color: #d95f2b;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+/* Aperçu du résultat généré */
+.output-preview {
+  background: #fff;
+  border: 1px solid #f5dfd0;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.output-preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: #fff8f3;
+  border-bottom: 1px solid #f5dfd0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#output-preview-status {
+  font-size: 12px;
+  color: #d95f2b;
+}
+
+.output-preview-body {
+  padding: 18px;
+  font-size: 13px;
+  color: #7a6555;
+  line-height: 1.6;
+}
+
+.preview-demo-box {
+  padding: 16px;
+  background: #fff8f3;
+  border: 1px solid #f5dfd0;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.review-grid h4 {
+  font-size: 13px;
+  color: #3d2c22;
+  margin-bottom: 6px;
+}
+
+.review-list {
+  padding-left: 18px;
+  font-size: 12.5px;
+  color: #7a6555;
+  line-height: 1.55;
+}
+
+.code-snippet {
+  background: #0d1117;
+  color: #e6edf3;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  overflow-x: auto;
+}
 
 /* ===== Optimisations Mobiles pour le Laboratoire ===== */
 @media (max-width: 767px) {
   .lab-grid {
-    gap: 20px; /* Réduit l'espace entre le panneau et le terminal */
-  }
-
-  .lab-controls {
-    padding: 16px; /* Réduit le padding interne de la carte sur mobile */
+    gap: 20px;
   }
 
   .command-list {
     display: grid;
-    grid-template-columns: 1fr; /* Garde une colonne mais mieux proportionnée */
+    grid-template-columns: 1fr;
     gap: 8px;
   }
 
   .command-btn {
-    padding: 10px; /* Rapproche le texte pour éviter les boutons géants */
+    padding: 10px;
   }
 
   .command-btn .trigger {
-    font-size: 13px; /* Légère réduction de police */
+    font-size: 13px;
   }
 
   .command-btn .desc {
@@ -368,18 +551,17 @@ body {
   }
 
   .input-box textarea {
-    height: 75px; /* Diminue la hauteur de la zone de saisie pour économiser l'écran */
+    height: 75px;
     padding: 10px;
     font-size: 13px;
   }
 
   .terminal-body {
-    height: 260px; /* Réduit la hauteur du terminal pour éviter de trop scroller */
+    height: 240px;
     padding: 15px;
-    font-size: 12.5px; /* Écrit un peu plus petit dans la console sur mobile */
+    font-size: 12.5px;
   }
 }
-
 
 /* ===== Footer ===== */
 footer {
